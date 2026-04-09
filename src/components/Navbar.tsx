@@ -23,7 +23,7 @@ export function Navbar() {
       className={`sticky top-0 z-50 transition-all duration-500 ${
         scrolled
           ? "border-b border-[var(--line)] bg-[rgba(251,248,243,0.88)] shadow-[0_4px_30px_rgba(0,0,0,0.06)] backdrop-blur-2xl"
-          : "border-b border-transparent bg-transparent backdrop-blur-sm"
+          : "border-b border-white/10 bg-[linear-gradient(180deg,rgba(14,12,10,0.46),rgba(14,12,10,0.2))] shadow-[0_8px_32px_rgba(0,0,0,0.14)] backdrop-blur-xl"
       }`}
     >
       <div className="page-shell flex min-h-20 items-center justify-between gap-6">
@@ -32,7 +32,7 @@ export function Navbar() {
             className={`flex h-11 w-11 items-center justify-center rounded-full border text-sm font-semibold tracking-[0.22em] transition-all duration-500 ${
               scrolled
                 ? "border-[var(--line)] bg-white/60 text-[var(--gold)]"
-                : "border-white/20 bg-white/10 text-[var(--gold-light)]"
+                : "border-white/24 bg-white/14 text-[var(--gold-light)] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
             }`}
           >
             AP
@@ -40,14 +40,16 @@ export function Navbar() {
           <div>
             <p
               className={`font-[family-name:var(--font-editorial)] text-2xl leading-none tracking-[-0.04em] transition-colors duration-500 ${
-                scrolled ? "text-[var(--ink)]" : "text-white"
+                scrolled
+                  ? "text-[var(--ink)]"
+                  : "text-white drop-shadow-[0_1px_10px_rgba(0,0,0,0.22)]"
               }`}
             >
               A+P Home Concierge
             </p>
             <p
               className={`mt-1 text-[0.72rem] uppercase tracking-[0.22em] transition-colors duration-500 ${
-                scrolled ? "text-[var(--ink-muted)]" : "text-white/60"
+                scrolled ? "text-[var(--ink-muted)]" : "text-white/72"
               }`}
             >
               Luxury home management
@@ -67,7 +69,7 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={`nav-link transition-colors duration-500 ${
-                  !scrolled ? "!text-white/80 hover:!text-white" : ""
+                  !scrolled ? "!text-white/88 hover:!text-white" : ""
                 }`}
                 data-active={active}
               >
@@ -95,7 +97,7 @@ export function Navbar() {
           className={`inline-flex h-12 w-12 items-center justify-center rounded-full border transition-all duration-500 lg:hidden ${
             scrolled
               ? "border-[var(--line)] bg-white/60"
-              : "border-white/20 bg-white/10"
+              : "border-white/24 bg-white/14"
           }`}
           onClick={() => setOpen((current) => !current)}
         >
